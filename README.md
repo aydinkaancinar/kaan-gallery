@@ -327,3 +327,9 @@ access through the restored gallery. Record how much recent work could be
 lost and how long recovery takes. Also test
 [Neon's short-term point-in-time recovery](https://neon.com/blog/practical-guide-to-database-branching)
 for recent database mistakes.
+
+### Automated restoration of service
+
+I will need to investigate what kind of systems I could implement so that we could restore the services in case anything is down. 
+
+One thing I can think of for Django backend is that, I am already checking health through a cron job every 10 minutes, and I have alerting set up in case of downtime. I could also set up a webhook to trigger a redeployment.
