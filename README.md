@@ -333,3 +333,9 @@ for recent database mistakes.
 I will need to investigate what kind of systems I could implement so that we could restore the services in case anything is down. 
 
 One thing I can think of for Django backend is that, I am already checking health through a cron job every 10 minutes, and I have alerting set up in case of downtime. I could also set up a webhook to trigger a redeployment.
+
+### Ensure that during Artwork creation, and aborted transaction removes a committed R2 object as well
+
+Track the R2 keys created for originals and variants during each admin submission. Delete them after a confirmed database rollback. If the commit outcome is unclear, verify database references before deleting.
+
+Add a cleanup command to report orphaned files left by interrupted uploads.
